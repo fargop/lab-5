@@ -1,0 +1,49 @@
+def read_non_negative_int(prompt):
+    line = input(prompt).strip()
+    if line.isascii() and line.isdigit():
+        return int(line)
+    return None
+
+
+n = read_non_negative_int("число возвратов: ")
+
+if n is None:
+    print("ошибка: нужно неотрицательное целое число")
+else:
+    returns = {}
+
+    for _ in range(n):
+        station = input("станция: ").strip()
+        if not station:
+            print("ошибка: пустое название станции, запись пропущена")
+            continue
+        returns[station] = returns.get(station, 0) + 1
+
+    k = read_non_negative_int("порог k: ")
+
+    if k is None:
+        print("ошибка: порог должен быть неотрицательным целым числом")
+    else:
+        print("словарь возвратов:")
+        if not returns:
+            print("записей нет")
+        else:
+            for station in sorted(returns):
+                print(station, "-", returns[station])
+
+        selected = {
+            station: count
+            for station, count in returns.items()
+            if count <= k
+        }
+
+        print("станции с числом возвратов не больше", k, ":")
+
+        if not selected:
+            print("Совпадений нет")
+        else:
+            for station in sorted(selected):
+                print(station, "-", selected[station])
+
+        total = sum(selected.values())
+        print("суммарное число возвратов на отобранных станциях:", total)

@@ -1,0 +1,18 @@
+universe = set("abcdefghijklmnopqrstuvwxyz")
+
+a = {"a", "e", "f", "i"}
+b = {"a", "b", "k", "n"}
+c = {"e", "f", "n", "o", "w", "x"}
+d = {"a", "d", "e", "o", "p", "t", "u"}
+
+ok = True
+for name, s in (("A", a), ("B", b), ("C", c), ("D", d)):
+    if not s <= universe:
+        print("множество", name, "не входит в universe")
+        ok = False
+
+if ok:
+    x = (a | b) & d
+    y = ((universe - a) & (universe - b)) - (c | d)
+    print("X =", sorted(x))
+    print("Y =", sorted(y))

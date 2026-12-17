@@ -1,0 +1,79 @@
+def parse_route(text):
+    t = text.strip()
+    if t and t.isascii() and t.isdigit():
+        return t
+    return None
+
+
+def add(records):
+    start = input("начальный пункт: ").strip()
+    finish = input("конечный пункт: ").strip()
+    route = parse_route(input("номер маршрута: ").strip())
+
+    if not start or not finish or route is None:
+        print("ошибка: запись отклонена")
+        return
+
+    records.append({
+        "start": start,
+        "finish": finish,
+        "route": route
+    })
+
+
+def show(records):
+    for i, r in enumerate(records, 1):
+        print(i, ". начальный пункт:", r["start"])
+        print("   конечный пункт:", r["finish"])
+        print("   номер маршрута:", r["route"])
+
+
+def list_records(records):
+    if not records:
+        print("записей нет")
+        return
+    ordered = sorted(records, key=lambda r: int(r["route"]))
+    show(ordered)
+
+
+def select(records, number):
+    found = [r for r in records if r["route"] == number]
+    if not found:
+        print("нет подходящих записей")
+        return
+    show(found)
+
+
+def show_help():
+    print("add - добавить запись")
+    print("list - вывести все записи")
+    print("select НОМЕР - маршруты с указанным номером")
+    print("help - список команд")
+    print("exit - выход")
+
+
+records = []
+
+while True:
+    line = input("команда: ").strip()
+    if not line:
+        continue
+
+    parts = line.split(maxsplit=1)
+    cmd = parts[0]
+
+    if cmd == "exit":
+        break
+    elif cmd == "add":
+        add(records)
+    elif cmd == "list":
+        list_records(records)
+    elif cmd == "select":
+        if len(parts) < 2 or not parts[1].strip():
+            print("ошибка: нужен номер маршрута")
+        else:
+            select(records, parts[1].strip())
+    elif cmd == "help":
+        show_help()
+    else:
+        print("неизвестная команда")
